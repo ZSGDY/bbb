@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>동양미래대학교 부트캠프 커리어 허브</title>
+  <!-- Google Fonts & FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="portal-active">
+
+  <!-- Portal Navigation Header -->
+  <header id="portal-header" class="glass">
+    <div class="logo-container-portal">
+      <div class="logo-icon">DY</div>
+      <div class="logo-details">
+        <span class="logo-text">DYU BOOTCAMP <span class="version-tag">v2.0</span></span>
+        <span class="logo-subtitle">Portal System</span>
+      </div>
+    </div>
+    <nav class="portal-nav">
+      <a href="#curriculum-section">교육과정</a>
+      <a href="#facilities-section">교육환경/장비</a>
+      <a href="#schedule-section">부트일정</a>
+      <a href="#community-section">커뮤니티</a>
+      <a href="#matching-section">참여기업</a>
+    </nav>
+    <div class="portal-actions" style="display:flex; gap:12px; align-items:center;">
+      <button id="portal-login-btn" class="btn-secondary" style="padding: 10px 18px; font-size: 0.9rem; cursor:pointer;">
+        <i class="fa-solid fa-right-to-bracket"></i> 로그인
+      </button>
+      <button class="btn-primary nav-trigger" data-target="dashboard" id="main-hub-btn">
+        <i class="fa-solid fa-circle-user"></i> 마이 커리어 허브
+      </button>
+      <div id="user-profile-menu" style="display:none; align-items:center; gap:8px;">
+        <span class="user-greeting" style="font-size:0.9rem; font-weight:600;"><span id="logged-user-name">김동양</span>님</span>
+        <button id="portal-logout-btn" class="btn-secondary" style="padding: 6px 12px; font-size: 0.8rem; border-color: rgba(239, 68, 68, 0.3); color: #ef4444; cursor:pointer;">로그아웃</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Floating Vertical Scroll Indicator (Portal Mode Only) -->
+  <div id="portal-scroll-nav">
+    <a href="#" class="scroll-dot active" data-target="portal-hero">
+      <span class="dot-label">홈</span>
+    </a>
+    <a href="#" class="scroll-dot" data-target="curriculum-section">
+      <span class="dot-label">교육과정</span>
+    </a>
+    <a href="#" class="scroll-dot" data-target="facilities-section">
+      <span class="dot-label">교육환경/장비</span>
+    </a>
+    <a href="#" class="scroll-dot" data-target="schedule-section">
+      <span class="dot-label">부트일정</span>
+    </a>
+    <a href="#" class="scroll-dot" data-target="community-section">
+      <span class="dot-label">커뮤니티</span>
+    </a>
+    <a href="#" class="scroll-dot" data-target="matching-section">
+      <span class="dot-label">참여기업</span>
+    </a>
+  </div>
+
+  <!-- Sidebar Navigation (Workspace Mode) -->
+  <aside id="sidebar">
+    <div class="logo-container">
+      <div class="logo-icon">DY</div>
+      <div class="logo-details">
+        <span class="logo-text">DYU BOOTCAMP <span class="version-tag">v2.0</span></span>
+        <span class="logo-subtitle">Career Accelerator Hub</span>
+      </div>
+    </div>
+
+    <ul class="nav-menu">
+      <li class="nav-item" data-target="portal-view">
+        <a href="#"><i class="fa-solid fa-house"></i> 부트캠프 홈</a>
+      </li>
+      <li class="nav-item" data-target="dashboard">
+        <a href="#"><i class="fa-solid fa-chart-line"></i> 대시보드</a>
+      </li>
+      <li class="nav-item" data-target="ai-coach">
+        <a href="#"><i class="fa-solid fa-robot"></i> AI 커리어 코치</a>
+      </li>
+      <li class="nav-item" data-target="portfolio">
+        <a href="#"><i class="fa-solid fa-file-invoice"></i> 이력서 & 포트폴리오</a>
+      </li>
+      <li class="nav-item" data-target="matching">
+        <a href="#"><i class="fa-solid fa-briefcase"></i> 기업 매칭 지원</a>
+      </li>
+      <li class="nav-item" data-target="community">
+        <a href="#"><i class="fa-solid fa-users"></i> 학생 커뮤니티</a>
+      </li>
+    </ul>
+
+    <div class="sidebar-footer">
+      <div class="user-profile-summary">
+        <div class="user-avatar">GD</div>
+        <div class="user-info">
+          <div class="user-name">김동양</div>
+          <div class="user-dept">컴퓨터소프트웨어공학과</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <main id="main-content">
+    <header class="dashboard-header">
+      <div class="page-title">
+        <h1 id="header-title">커리어 대시보드</h1>
+      </div>
+      <div class="header-actions">
+        <div class="badge-completed">
+          <i class="fa-solid fa-graduation-cap"></i> 부트캠프 수료생 (2026)
+        </div>
+        <div class="notification-bell" id="notif-btn">
+          <i class="fa-regular fa-bell"></i>
+          <span class="notification-dot"></span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 0. Portal Landing View -->
+    <div id="portal-view" class="page-container portal-container active">
+      <!-- Hero Section -->
+      <section id="portal-hero" class="portal-hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <span class="hero-tag">동양미래대학교 반도체 & SW 부트캠프</span>
+          <h1 class="hero-title">미래를 밝히는<br><span class="gradient-text">반도체 & 소프트웨어 인재양성</span></h1>
+          <p class="hero-desc">
+            교육부와 한국연구재단이 지원하는 혁신 인재 양성 프로그램.<br>
+            첨단 실습 교육과 1:1 AI 커리어 코칭, 취업 매칭 지원을 통해 성공적인 취업 경로를 설계하세요.
+          </p>
+          <div class="hero-actions">
+            <button class="btn-primary nav-trigger" data-target="dashboard">
+              <i class="fa-solid fa-rocket"></i> 마이 커리어 허브 시작
+            </button>
+            <button class="btn-secondary nav-trigger" data-target="ai-coach">
+              <i class="fa-solid fa-wand-magic-sparkles"></i> AI 커리어 로드맵 진단
+            </button>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="glowing-orb"></div>
+          <div class="hero-grid-pattern"></div>
+        </div>
+      </section>
+
+      <!-- Quick Stats Row -->
+      <section class="portal-stats-container">
+        <div class="portal-width-limit">
+          <div class="stats-grid">
+            <div class="stat-box glass glass-interactive">
+              <div class="stat-icon-wrapper"><i class="fa-solid fa-graduation-cap"></i></div>
+              <div class="stat-text">
+                <span class="stat-num">87.5%</span>
+                <span class="stat-desc">누적 수료생 취업률</span>
+              </div>
+            </div>
+            <div class="stat-box glass glass-interactive">
+              <div class="stat-icon-wrapper"><i class="fa-solid fa-building"></i></div>
+              <div class="stat-text">
+                <span class="stat-num">45+ 개사</span>
+                <span class="stat-desc">반도체 & SW 협력 기업</span>
+              </div>
+            </div>
+            <div class="stat-box glass glass-interactive">
+              <div class="stat-icon-wrapper"><i class="fa-solid fa-microchip"></i></div>
+              <div class="stat-text">
+                <span class="stat-num">120+ 대</span>
+                <span class="stat-desc">첨단 실습 및 분석 장비</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Curriculum Section -->
+      <section id="curriculum-section" class="portal-section">
+        <div class="portal-width-limit">
+          <div class="section-header-center">
+            <span class="section-subtitle">CURRICULUM</span>
+            <h2 class="section-title">체계적인 혁신 교육과정</h2>
+            <p class="section-desc">기초 이론부터 산업체 현업 수준의 몰입형 실습까지, 전문 교수진 및 기업 전문가가 함께합니다.</p>
+          </div>
+
+          <div class="curriculum-grid">
+            <div class="curriculum-card glass glass-interactive">
+              <div class="curr-badge">학점 연계</div>
+              <div class="curr-icon"><i class="fa-solid fa-scroll"></i></div>
+              <h3>마이크로디그리 과정</h3>
+              <p>전공에 구애받지 않고 반도체 및 SW 분야 핵심 직무 과목을 이수하여 학점 취득과 취업을 동시에 잡는 나노 학위 과정입니다.</p>
+              <ul class="curr-features">
+                <li><i class="fa-solid fa-check"></i> 15학점 이수 시 MD 인증서 수여</li>
+                <li><i class="fa-solid fa-check"></i> 반도체/SW 융합 연계 전공 인정</li>
+              </ul>
+              <a href="#" class="curr-btn nav-trigger" data-target="dashboard">자세히 보기 <i
+                  class="fa-solid fa-arrow-right"></i></a>
+            </div>
+
+            <div class="curriculum-card glass glass-interactive active-glow">
+              <div class="curr-badge highlight">방학 집중</div>
+              <div class="curr-icon"><i class="fa-solid fa-bolt"></i></div>
+              <h3>몰입형 교육과정</h3>
+              <p>방학 기간 동안 단기간 고강도로 현업 맞춤형 PLC 제어 실무, 반도체 공정/장비 설계 및 소프트웨어 실습을 이수하는 실무 집중 코스입니다.</p>
+              <ul class="curr-features">
+                <li><i class="fa-solid fa-check"></i> 대기업 연계 실습 및 프로젝트</li>
+                <li><i class="fa-solid fa-check"></i> 교육비 전액 국비/학교 지원</li>
+              </ul>
+              <a href="#" class="curr-btn nav-trigger" data-target="dashboard">자세히 보기 <i
+                  class="fa-solid fa-arrow-right"></i></a>
+            </div>
+
+            <div class="curriculum-card glass glass-interactive">
+              <div class="curr-badge">현장 체험</div>
+              <div class="curr-icon"><i class="fa-solid fa-compass-drafting"></i></div>
+              <h3>기타 교육과정</h3>
+              <p>글로벌 장비 제조사(램리서치 등) 현장 견학, 선배와의 멘토링, 이력서 첨삭 및 특화 취업 캠프를 지원하는 비교과 과정입니다.</p>
+              <ul class="curr-features">
+                <li><i class="fa-solid fa-check"></i> 현업 실무자 밀착 멘토링</li>
+                <li><i class="fa-solid fa-check"></i> 채용 설명회 및 특강 연계</li>
+              </ul>
+              <a href="#" class="curr-btn nav-trigger" data-target="dashboard">자세히 보기 <i
+                  class="fa-solid fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Facilities Section -->
+      <section id="facilities-section" class="portal-section alt-bg">
+        <div class="portal-width-limit">
+          <div class="section-header-center">
+            <span class="section-subtitle">FACILITIES</span>
+            <h2 class="section-title">최첨단 실습 인프라</h2>
+            <p class="section-desc">실제 반도체 생산 라인과 첨단 스마트 팩토리를 그대로 구현한 혁신 교육 환경입니다.</p>
+          </div>
+
+          <div class="facilities-grid">
+            <div class="facility-card glass glass-interactive">
+              <div class="facility-img-wrapper">
+                <img src="cleanroom.jpg" alt="반도체 클린룸 실습실">
+              </div>
+              <div class="facility-content">
+                <h3>반도체 클린룸 실습실</h3>
+                <p>반도체 전/후공정 실습이 가능한 실제 산업 현장 기준 클래스의 황색광 클린룸입니다. 장비 운영 및 공정 분석 기초 역량을 연마할 수 있습니다.</p>
+                <span class="facility-spec"><i class="fa-solid fa-microchip"></i> 노광기, 식각기, 세정기 완비</span>
+              </div>
+            </div>
+
+            <div class="facility-card glass glass-interactive">
+              <div class="facility-img-wrapper">
+                <img src="robotcenter.jpg" alt="첨단반도체 로봇기술센터">
+              </div>
+              <div class="facility-content">
+                <h3>첨단반도체 로봇기술센터</h3>
+                <p>스마트 팩토리의 핵심인 다축 이송 로봇 및 자동화 PLC 제어 라인을 실습하는 전문 교육 공간으로, 자동화 장비 및 물류 공정 설계 실무 능력을 기릅니다.</p>
+                <span class="facility-spec"><i class="fa-solid fa-robot"></i> 다축 로봇, PLC 모듈, OHT 실습 모델</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Schedule Section -->
+      <section id="schedule-section" class="portal-section">
+        <div class="portal-width-limit">
+          <div class="section-header-center">
+            <span class="section-subtitle">SCHEDULE</span>
+            <h2 class="section-title">2026 부트캠프 주요 일정</h2>
+            <p class="section-desc">사업단에서 운영하는 2026년도 주요 교육 및 채용 연계 캘린더입니다.</p>
+          </div>
+
+          <div class="timeline">
+            <div class="timeline-item left">
+              <div class="timeline-badge"><i class="fa-solid fa-trophy"></i></div>
+              <div class="timeline-panel glass">
+                <span class="timeline-date">2026.06.18 - 진행 중</span>
+                <h4>캡스톤디자인 경진대회 및 우수작 전시</h4>
+                <p>전공자 및 부트캠프 수료생들의 융합 캡스톤 프로젝트 심사 및 시상식이 대강당에서 진행됩니다.</p>
+              </div>
+            </div>
+            <div class="timeline-item right">
+              <div class="timeline-badge"><i class="fa-solid fa-building-user"></i></div>
+              <div class="timeline-panel glass">
+                <span class="timeline-date">2026.05.14</span>
+                <h4>글로벌 램리서치코리아 제조시설 현장 견학</h4>
+                <p>반도체 생산 최첨단 라인 및 실무진과의 네트워킹 데이를 개최하여 기업 인지도를 넓혔습니다.</p>
+              </div>
+            </div>
+            <div class="timeline-item left">
+              <div class="timeline-badge"><i class="fa-solid fa-id-card-clip"></i></div>
+              <div class="timeline-panel glass">
+                <span class="timeline-date">2026.03.05</span>
+                <h4>1학기 마이크로디그리 교육과정 신청</h4>
+                <p>학부 재학생 대상 반도체 트랙 및 핀테크 SW 트랙의 정규 마이크로디그리 과정이 신청 접수 완료되었습니다.</p>
+              </div>
+            </div>
+            <div class="timeline-item right">
+              <div class="timeline-badge"><i class="fa-solid fa-graduation-cap"></i></div>
+              <div class="timeline-panel glass">
+                <span class="timeline-date">2026.01.19</span>
+                <h4>겨울방학 몰입형 [PLC 실무] 집중 과정 개강</h4>
+                <p>단기 4주 완성형 공정 자동화/제어 기술 실무 과정이 성황리에 개설 및 수료 처리가 진행되었습니다.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Community Section -->
+      <section id="community-section" class="portal-section alt-bg">
+        <div class="portal-width-limit">
+          <div class="grid-cols-2">
+            <!-- Notices -->
+            <div class="section-card glass" style="margin-bottom:0;">
+              <div class="card-title">
+                <span><i class="fa-solid fa-bullhorn" style="margin-right:8px;"></i> 공지사항</span>
+                <a href="#" class="nav-trigger" data-target="community"
+                  style="color:var(--color-primary); text-decoration:none; font-size:0.8rem; font-weight:600;">더보기 +</a>
+              </div>
+              <div class="notice-list-portal">
+                <div class="notice-item-portal">
+                  <span class="notice-badge-new">NEW</span>
+                  <a href="#" class="nav-trigger" data-target="community">[램리서치코리아] 2026 하반기 FSE 공채 및 Career On-site
+                    이벤트</a>
+                  <span class="notice-date-portal">06.16</span>
+                </div>
+                <div class="notice-item-portal">
+                  <span class="notice-badge-new">NEW</span>
+                  <a href="#" class="nav-trigger" data-target="community">몰입형 교육(반도체레이아웃설계, 공정장비실무) 조기 마감 안내</a>
+                  <span class="notice-date-portal">06.02</span>
+                </div>
+                <div class="notice-item-portal">
+                  <span>•</span>
+                  <a href="#" class="nav-trigger" data-target="community">2026년 하계 몰입형 교육 신청 안내 및 시간표 공개</a>
+                  <span class="notice-date-portal">05.19</span>
+                </div>
+                <div class="notice-item-portal">
+                  <span>•</span>
+                  <a href="#" class="nav-trigger" data-target="community">Lam Research Korea FST 지원자 모집 및 추천 채용</a>
+                  <span class="notice-date-portal">05.07</span>
+                </div>
+                <div class="notice-item-portal">
+                  <span>•</span>
+                  <a href="#" class="nav-trigger" data-target="community">[반도체협회] 부트캠프 ASM 코리아 3차 채용 공고</a>
+                  <span class="notice-date-portal">04.30</span>
+                </div>
+              </div>
+
+              <div class="sns-icons-portal"
+                style="margin-top:20px; display:flex; justify-content:space-between; align-items:center; background:rgba(255,255,255,0.02); padding:12px 16px; border-radius:12px; border: 1px solid var(--border-color);">
+                <span style="font-size:0.85rem; font-weight:600; color:var(--text-secondary);">DMU 반도체 부트캠프 SNS</span>
+                <div style="display:flex; gap:12px;">
+                  <a href="https://youtube.com" target="_blank"
+                    style="color:var(--text-secondary); font-size:1.1rem; transition:color 0.2s;"><i
+                      class="fa-brands fa-youtube"></i></a>
+                  <a href="https://instagram.com" target="_blank"
+                    style="color:var(--text-secondary); font-size:1.1rem; transition:color 0.2s;"><i
+                      class="fa-brands fa-instagram"></i></a>
+                  <a href="https://blog.naver.com" target="_blank"
+                    style="color:var(--text-secondary); font-size:1.1rem; transition:color 0.2s;"><i
+                      class="fa-solid fa-blog"></i></a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Student Peer Feed -->
+            <div class="section-card glass" style="margin-bottom:0;">
+              <div class="card-title">
+                <span><i class="fa-solid fa-users" style="margin-right:8px;"></i> 실시간 학생 소통 광장</span>
+                <a href="#" class="nav-trigger" data-target="community"
+                  style="color:var(--color-primary); text-decoration:none; font-size:0.8rem; font-weight:600;">참여하기
+                  +</a>
+              </div>
+              <div class="peer-feed-portal" id="portal-peer-feed">
+                <!-- Populated from JS with state.posts -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Partner Companies Highlight Section -->
+      <section id="matching-section" class="portal-section">
+        <div class="portal-width-limit">
+          <div class="section-header-center">
+            <span class="section-subtitle">PARTNER MATCHING</span>
+            <h2 class="section-title">채용 연계 협약 참여기업</h2>
+            <p class="section-desc">동양미래대학교 부트캠프 수료생들을 우선 우대하고 즉시 채용 연계를 체결한 대표 기업 리스트입니다.</p>
+          </div>
+
+          <div class="company-showcase-grid">
+            <div class="company-mini-card glass glass-interactive nav-trigger" data-target="matching"
+              style="cursor:pointer;">
+              <div style="display:flex; justify-content:space-between; align-items:center; width:100%;">
+                <span class="mini-logo"
+                  style="background:rgba(59, 130, 246, 0.15); color:var(--color-primary);">M</span>
+                <span class="mini-tag">Cloud MSP</span>
+              </div>
+              <h3>메가존클라우드</h3>
+              <p>AWS 멀티클라우드 운영자 모집</p>
+              <div class="matching-preview-box">
+                <span>나의 매칭 예상률</span>
+                <span class="mini-score">88%</span>
+              </div>
+            </div>
+
+            <div class="company-mini-card glass glass-interactive nav-trigger" data-target="matching"
+              style="cursor:pointer;">
+              <div style="display:flex; justify-content:space-between; align-items:center; width:100%;">
+                <span class="mini-logo"
+                  style="background:rgba(16, 185, 129, 0.15); color:var(--color-success);">W</span>
+                <span class="mini-tag">Web/Fintech</span>
+              </div>
+              <h3>웹케시 (Webcash)</h3>
+              <p>B2B 핀테크 웹개발자 공채</p>
+              <div class="matching-preview-box">
+                <span>나의 매칭 예상률</span>
+                <span class="mini-score highlight">92%</span>
+              </div>
+            </div>
+
+            <div class="company-mini-card glass glass-interactive nav-trigger" data-target="matching"
+              style="cursor:pointer;">
+              <div style="display:flex; justify-content:space-between; align-items:center; width:100%;">
+                <span class="mini-logo" style="background:rgba(99, 102, 241, 0.15); color:var(--color-accent);">T</span>
+                <span class="mini-tag">Middleware</span>
+              </div>
+              <h3>티맥스소프트</h3>
+              <p>미들웨어 프레임워크 개발</p>
+              <div class="matching-preview-box">
+                <span>나의 매칭 예상률</span>
+                <span class="mini-score">78%</span>
+              </div>
+            </div>
+
+            <div class="company-mini-card glass glass-interactive nav-trigger" data-target="matching"
+              style="cursor:pointer;">
+              <div style="display:flex; justify-content:space-between; align-items:center; width:100%;">
+                <span class="mini-logo"
+                  style="background:rgba(245, 158, 11, 0.15); color:var(--color-warning);">D</span>
+                <span class="mini-tag">ERP/React</span>
+              </div>
+              <h3>더존비즈온</h3>
+              <p>Cloud ERP 프론트엔드 채용</p>
+              <div class="matching-preview-box">
+                <span>나의 매칭 예상률</span>
+                <span class="mini-score">75%</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="text-align:center; margin-top:40px;">
+            <button class="btn-primary nav-trigger" data-target="matching"
+              style="display:inline-flex; padding: 14px 28px;">
+              <i class="fa-solid fa-briefcase"></i> 1:1 채용 연계 & 기업 매칭 받기
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer Section -->
+      <footer class="portal-footer">
+        <div class="portal-width-limit">
+          <div class="footer-layout">
+            <div class="footer-brand">
+              <div class="logo-container-portal" style="padding:0; border:none; height:auto;">
+                <div class="logo-icon" style="width:36px; height:36px; font-size:1.1rem; border-radius:8px;">DY</div>
+                <span class="logo-text" style="font-size:1.1rem;">DYU BOOTCAMP</span>
+              </div>
+              <p style="margin-top:16px; font-size:0.85rem; color:var(--text-muted); line-height:1.6; max-width:320px;">
+                동양미래대학교 반도체부트캠프사업단은 교육부 주관 첨단산업 공동 훈련 기반 인재양성을 선도합니다.
+              </p>
+            </div>
+            <div class="footer-links">
+              <div style="display:flex; flex-direction:column; gap:10px;">
+                <h4>커리어 서비스</h4>
+                <a href="#" class="nav-trigger" data-target="dashboard">커리어 대시보드</a>
+                <a href="#" class="nav-trigger" data-target="ai-coach">AI 커리어 코칭</a>
+                <a href="#" class="nav-trigger" data-target="portfolio">이력서 & 포트폴리오</a>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:10px;">
+                <h4>부트캠프 바로가기</h4>
+                <a href="https://www.dongyang.ac.kr" target="_blank">동양미래대학교</a>
+                <a href="https://job.dongyang.ac.kr" target="_blank">취업지원센터</a>
+                <a href="https://lily.dongyang.ac.kr" target="_blank">종합정보시스템</a>
+              </div>
+            </div>
+          </div>
+          <div class="footer-bottom"
+            style="margin-top:40px; border-top:1px solid var(--border-color); padding-top:20px; display:flex; flex-direction:column; gap:12px;">
+            <div class="footer-info-text" style="font-size:0.75rem; color:var(--text-muted); line-height:1.5;">
+              <span>08221 서울시 구로구 경인로 445 (고척동) 동양미래대학교 4호관 2층 203호</span><br>
+              <span>TEL: 02-2610-1700 | FAX: 02-2688-5494</span>
+            </div>
+            <p class="copyright" style="font-size:0.75rem; color:var(--text-muted);">COPYRIGHT(c) DONGYANG MIRAE
+              UNIVERSITY. ALL RIGHTS RESERVED.</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- 1. Dashboard View -->
+    <div id="dashboard" class="page-container">
+      <div class="grid-cols-3">
+        <!-- Completion Card -->
+        <div class="stat-card glass">
+          <div class="stat-icon" style="background: rgba(59, 130, 246, 0.1); color: var(--color-primary);">
+            <i class="fa-solid fa-award"></i>
+          </div>
+          <div class="stat-info">
+            <span class="stat-label">부트캠프 수료 현황</span>
+            <span class="stat-value">2개 과정 수료</span>
+          </div>
+        </div>
+        <!-- Certificate Card -->
+        <div class="stat-card glass">
+          <div class="stat-icon" style="background: rgba(16, 185, 129, 0.1); color: var(--color-success);">
+            <i class="fa-solid fa-id-card"></i>
+          </div>
+          <div class="stat-info">
+            <span class="stat-label">취득 자격증 현황</span>
+            <span class="stat-value">3개 보유</span>
+          </div>
+        </div>
+        <!-- Company Matches Card -->
+        <div class="stat-card glass">
+          <div class="stat-icon" style="background: rgba(99, 102, 241, 0.1); color: var(--color-accent);">
+            <i class="fa-solid fa-handshake"></i>
+          </div>
+          <div class="stat-info">
+            <span class="stat-label">추천 기업 매칭</span>
+            <span class="stat-value">5개 기업 제안</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-cols-2">
+        <!-- Profile Completeness -->
+        <div class="section-card glass">
+          <div class="card-title">
+            <span>취업 연계 프로필 완성도</span>
+            <i class="fa-solid fa-sliders"></i>
+          </div>
+          <div class="completeness-container">
+            <div class="progress-header">
+              <span>현재 완성도</span>
+              <span id="completeness-pct" style="font-weight: 700; color: var(--color-primary);">60%</span>
+            </div>
+            <div class="progress-bar-bg">
+              <div id="completeness-bar" class="progress-bar-fill" style="width: 60%;"></div>
+            </div>
+
+            <div class="checklist-item" style="margin-top: 10px;">
+              <div class="checklist-checkbox checked" data-task="course"><i class="fa-solid fa-check"></i></div>
+              <span class="checklist-text checked">부트캠프 수료 내역 확인</span>
+            </div>
+            <div class="checklist-item">
+              <div class="checklist-checkbox checked" data-task="cert"><i class="fa-solid fa-check"></i></div>
+              <span class="checklist-text checked">보유 자격증 정보 등록</span>
+            </div>
+            <div class="checklist-item">
+              <div class="checklist-checkbox" id="check-portfolio" data-task="portfolio"></div>
+              <span class="checklist-text" id="text-portfolio">프로젝트 포트폴리오 등록</span>
+            </div>
+            <div class="checklist-item">
+              <div class="checklist-checkbox" id="check-resume" data-task="resume"></div>
+              <span class="checklist-text" id="text-resume">이력서(PDF) 업로드</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Academic & Bootcamp Summary -->
+        <div class="section-card glass">
+          <div class="card-title">
+            <span>부트캠프 이수 내역 및 정보</span>
+            <i class="fa-solid fa-book-open"></i>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 16px;">
+            <div
+              style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border-color); padding-bottom: 12px;">
+              <div>
+                <h4 style="font-size: 0.95rem; font-weight: 600;">[K-Digital Training] Full-Stack 웹 개발자 양성 과정</h4>
+                <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px;">수료일자: 2026.02.15 | 동양미래대 공동
+                  훈련센터</p>
+              </div>
+              <span style="font-size: 0.8rem; color: var(--color-success); font-weight: 600;">수료 완료</span>
+            </div>
+            <div
+              style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border-color); padding-bottom: 12px;">
+              <div>
+                <h4 style="font-size: 0.95rem; font-weight: 600;">클라우드 아키텍처 구축 실무 캠프</h4>
+                <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px;">수료일자: 2025.11.20 | 단기 집중 과정</p>
+              </div>
+              <span style="font-size: 0.8rem; color: var(--color-success); font-weight: 600;">수료 완료</span>
+            </div>
+            <div style="display: flex; justify-content: space-between;">
+              <div>
+                <h4 style="font-size: 0.95rem; font-weight: 600;">등록된 자격증</h4>
+                <p style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 4px;">정보처리기사, AWS Cloud
+                  Practitioner, SQLD</p>
+              </div>
+              <a href="#" class="nav-trigger" data-target="portfolio"
+                style="font-size: 0.8rem; color: var(--color-primary); text-decoration: none; font-weight: 600;">추가 등록
+                <i class="fa-solid fa-arrow-right" style="font-size: 0.75rem;"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Daily Career Booster Section -->
+      <div class="grid-cols-2" style="margin-top: 24px;">
+        <!-- Daily Quiz Card -->
+        <div class="section-card glass" id="daily-quiz-card">
+          <div class="card-title" style="display:flex; justify-content:space-between; align-items:center;">
+            <span>오늘의 1분 기술 면접 퀴즈</span>
+            <span class="quiz-badge" style="background:var(--color-primary-glow); color:var(--color-primary); font-size:0.75rem; padding:2px 8px; border-radius:12px; font-weight:600;">매일 업데이트</span>
+          </div>
+          <div class="quiz-container" style="display:flex; flex-direction:column; gap:14px; margin-top:10px;">
+            <div class="quiz-question" style="font-weight:600; font-size:0.95rem; line-height:1.4;">
+              Q. RESTful API에서 자원의 생성(Create)을 위해 주로 사용하는 HTTP Method는 무엇인가요?
+            </div>
+            <div class="quiz-options" style="display:flex; flex-direction:column; gap:8px;">
+              <button class="quiz-opt-btn" data-correct="false" style="text-align:left; background:rgba(255,255,255,0.02); border:1px solid var(--border-color); color:var(--text-primary); padding:10px 14px; border-radius:8px; cursor:pointer; transition:all 0.2s ease;">① GET</button>
+              <button class="quiz-opt-btn" data-correct="true" style="text-align:left; background:rgba(255,255,255,0.02); border:1px solid var(--border-color); color:var(--text-primary); padding:10px 14px; border-radius:8px; cursor:pointer; transition:all 0.2s ease;">② POST</button>
+              <button class="quiz-opt-btn" data-correct="false" style="text-align:left; background:rgba(255,255,255,0.02); border:1px solid var(--border-color); color:var(--text-primary); padding:10px 14px; border-radius:8px; cursor:pointer; transition:all 0.2s ease;">③ PUT</button>
+              <button class="quiz-opt-btn" data-correct="false" style="text-align:left; background:rgba(255,255,255,0.02); border:1px solid var(--border-color); color:var(--text-primary); padding:10px 14px; border-radius:8px; cursor:pointer; transition:all 0.2s ease;">④ DELETE</button>
+            </div>
+            <div class="quiz-explanation" style="display:none; padding:12px; background:rgba(16, 185, 129, 0.08); border:1px solid rgba(16, 185, 129, 0.2); border-radius:8px; font-size:0.85rem; line-height:1.5;">
+              <strong style="color:var(--color-success);">정답: POST</strong><br>
+              자원을 생성(Create)할 때는 HTTP POST 메서드를 사용하며, 성공 시 보통 201 Created 응답코드를 반환합니다. (PUT은 수정/대체, GET은 조회, DELETE는 삭제에 사용됩니다.)
+            </div>
+          </div>
+        </div>
+
+        <!-- Daily Streak & Mission Card -->
+        <div class="section-card glass">
+          <div class="card-title" style="display:flex; justify-content:space-between; align-items:center;">
+            <span>나의 커리어 스트릭</span>
+            <span id="streak-counter" style="color:#f59e0b; font-weight:700; font-size:0.9rem;"><i class="fa-solid fa-fire" style="margin-right:4px;"></i> 3일 연속 출석 중!</span>
+          </div>
+          <div class="streak-container" style="display:flex; flex-direction:column; gap:16px; margin-top:10px;">
+            <div class="streak-grid" style="display:flex; justify-content:space-between; background:rgba(255,255,255,0.02); padding:12px; border-radius:8px; border:1px solid var(--border-color);">
+              <div class="day-dot" style="display:flex; flex-direction:column; align-items:center; gap:6px;">
+                <span style="font-size:0.7rem; color:var(--text-muted);">월</span>
+                <div style="width:28px; height:28px; border-radius:50%; background:var(--color-primary); color:white; display:flex; align-items:center; justify-content:center; font-size:0.8rem;"><i class="fa-solid fa-check"></i></div>
+              </div>
+              <div class="day-dot" style="display:flex; flex-direction:column; align-items:center; gap:6px;">
+                <span style="font-size:0.7rem; color:var(--text-muted);">화</span>
+                <div style="width:28px; height:28px; border-radius:50%; background:var(--color-primary); color:white; display:flex; align-items:center; justify-content:center; font-size:0.8rem;"><i class="fa-solid fa-check"></i></div>
+              </div>
+              <div class="day-dot" style="display:flex; flex-direction:column; align-items:center; gap:6px;">
+                <span style="font-size:0.7rem; color:var(--text-muted);">수</span>
+                <div style="width:28px; height:28px; border-radius:50%; background:var(--color-primary); color:white; display:flex; align-items:center; justify-content:center; font-size:0.8rem;"><i class="fa-solid fa-check"></i></div>
+              </div>
+              <div class="day-dot" style="display:flex; flex-direction:column; align-items:center; gap:6px;">
+                <span style="font-size:0.7rem; color:var(--color-primary); font-weight:700;">오늘</span>
+                <div id="today-dot-circle" style="width:28px; height:28px; border-radius:50%; background:rgba(59,130,246,0.15); border:2px dashed var(--color-primary); color:var(--color-primary); display:flex; align-items:center; justify-content:center; font-size:0.8rem; font-weight:700;">4</div>
+              </div>
+              <div class="day-dot" style="display:flex; flex-direction:column; align-items:center; gap:6px;">
+                <span style="font-size:0.7rem; color:var(--text-muted);">금</span>
+                <div style="width:28px; height:28px; border-radius:50%; background:rgba(255,255,255,0.05); color:var(--text-muted); display:flex; align-items:center; justify-content:center; font-size:0.8rem;">5</div>
+              </div>
+            </div>
+            
+            <div class="daily-missions" style="display:flex; flex-direction:column; gap:10px;">
+              <h4 style="font-size:0.85rem; font-weight:600; color:var(--text-secondary); margin-bottom:4px;">오늘의 출석 보너스 미션 (완료 시 스트릭 활성화)</h4>
+              <div class="mission-item" style="display:flex; justify-content:space-between; align-items:center; background:rgba(255,255,255,0.01); border:1px solid var(--border-color); padding:10px 14px; border-radius:8px;">
+                <span style="font-size:0.85rem; color:var(--text-secondary);"><i class="fa-solid fa-circle-question" style="margin-right:8px; color:var(--color-primary);"></i> 1분 기술 면접 퀴즈 제출하기</span>
+                <span id="mission-quiz-status" style="font-size:0.75rem; color:#f59e0b; font-weight:600;">대기 중</span>
+              </div>
+              <div class="mission-item nav-trigger" data-target="ai-coach" style="display:flex; justify-content:space-between; align-items:center; background:rgba(255,255,255,0.01); border:1px solid var(--border-color); padding:10px 14px; border-radius:8px; cursor:pointer;">
+                <span style="font-size:0.85rem; color:var(--text-secondary);"><i class="fa-solid fa-wand-magic-sparkles" style="margin-right:8px; color:var(--color-accent);"></i> AI 코치에게 이력서 질문하기</span>
+                <span style="font-size:0.75rem; color:var(--color-success); font-weight:600;"><i class="fa-solid fa-circle-check"></i> 완료</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick AI Career Advice widget -->
+      <div class="section-card glass">
+        <div class="card-title">
+          <span>AI 커리어 코치의 오늘의 추천</span>
+          <span style="font-size: 0.8rem; color: var(--text-muted); font-weight: 400;">마지막 분석: 오늘 오전 9시</span>
+        </div>
+        <div style="display: flex; gap: 24px; align-items: center;">
+          <div
+            style="width: 50px; height: 50px; border-radius: 50%; background: var(--color-primary-glow); display: flex; align-items: center; justify-content: center; color: var(--color-primary); font-size: 1.4rem; flex-shrink: 0;">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+          </div>
+          <div style="flex-grow: 1;">
+            <h4 style="font-size: 1rem; font-weight: 600; margin-bottom: 4px;">포트폴리오에 AWS 클라우드 배포 경험을 추가해 보세요!</h4>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5;">김동양 학생은 클라우드 캠프 수료생입니다.
+              포트폴리오에 프로젝트 배포 아키텍처 도식을 추가하면 백엔드 매칭률이 35% 상승할 것으로 분석됩니다.</p>
+          </div>
+          <button class="btn-primary nav-trigger" data-target="ai-coach"
+            style="padding: 10px 18px; font-size: 0.85rem; flex-shrink: 0;">
+            AI 코치 시작하기
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. AI Career Coach View -->
+    <div id="ai-coach" class="page-container">
+      <div class="ai-coach-grid">
+        <!-- Configuration Side Panel -->
+        <div class="coach-input-panel glass">
+          <h3 class="card-title">내 프로필 설정</h3>
+
+          <div class="form-group">
+            <label for="coach-major">소속 학과</label>
+            <select id="coach-major">
+              <option value="컴퓨터소프트웨어공학과">컴퓨터소프트웨어공학과</option>
+              <option value="인공지능소프트웨어학과">인공지능소프트웨어학과</option>
+              <option value="정보통신공학과">정보통신공학과</option>
+              <option value="전기공학과">전기공학과</option>
+              <option value="기계설계공학과">기계설계공학과</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="coach-grade">학년</label>
+            <select id="coach-grade">
+              <option value="1학년">1학년</option>
+              <option value="2학년">2학년</option>
+              <option value="3학년" selected>3학년</option>
+              <option value="4학년 (심화)">4학년 (전공심화)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="coach-job">희망 직무</label>
+            <select id="coach-job">
+              <option value="웹 풀스택 개발자">웹 풀스택 개발자</option>
+              <option value="백엔드 엔지니어">백엔드 엔지니어</option>
+              <option value="프론트엔드 개발자">프론트엔드 개발자</option>
+              <option value="클라우드 인프라 엔지니어">클라우드 인프라 엔지니어</option>
+              <option value="인공지능/데이터 엔지니어">AI/데이터 엔지니어</option>
+            </select>
+          </div>
+
+          <button id="btn-generate-coaching" class="btn-primary" style="margin-top: 10px;">
+            <i class="fa-solid fa-compass"></i> 커리어 로드맵 생성
+          </button>
+        </div>
+
+        <!-- Career Analysis Dashboard & Chat -->
+        <div class="coach-chat-panel glass">
+          <div class="chat-history" id="coach-chat-history">
+            <!-- Initial AI Greeting -->
+            <div class="chat-bubble ai">
+              <div class="ai-avatar-badge">
+                <i class="fa-solid fa-robot"></i> DYU AI 커리어 코치
+              </div>
+              안녕하세요, 김동양 학생! 🎓 <br>
+              수료하신 부트캠프 이력과 학과, 희망 직무를 기반으로 맞춤형 채용 설계 및 준비 방향을 코칭해 드립니다. <br>
+              왼쪽에서 학과와 관심 분야를 설정하고 <strong>[커리어 로드맵 생성]</strong> 버튼을 누르시면 종합 분석 리포트를 제공해 드립니다.
+            </div>
+          </div>
+
+          <div class="chat-input-area">
+            <input type="text" id="coach-followup-input" placeholder="AI 코치에게 추가 질문하기... (예: '정보처리기사 필기 준비 팁 알려줘')"
+              disabled>
+            <button id="btn-send-followup" class="btn-primary" style="padding: 12px 20px; border-radius: 10px;"
+              disabled>
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Portfolio & Resume View -->
+    <div id="portfolio" class="page-container">
+      <div class="portfolio-form-grid">
+        <!-- Resume & Portfolio Upload Card -->
+        <div class="section-card glass" style="display: flex; flex-direction: column; gap: 24px;">
+          <h3 class="card-title">
+            <span>구직 문서 등록 및 분석</span>
+            <i class="fa-solid fa-file-arrow-up"></i>
+          </h3>
+
+          <div>
+            <label style="margin-bottom: 8px; display: block;">기본 이력서 업로드 (PDF 추천)</label>
+            <div class="resume-upload-zone" id="resume-dropzone">
+              <i class="fa-solid fa-cloud-arrow-up"></i>
+              <p style="font-weight: 500;">이력서 파일을 드래그하여 놓거나 클릭하세요</p>
+              <p style="font-size: 0.75rem; color: var(--text-muted);">PDF, DOCX (최대 10MB)</p>
+              <input type="file" id="resume-file-input" style="display: none;" accept=".pdf,.docx">
+            </div>
+
+            <!-- Uploaded file summary (hidden until uploaded) -->
+            <div id="uploaded-resume-card" class="resume-status-card glass" style="display: none;">
+              <div class="file-info">
+                <i class="fa-solid fa-file-pdf file-icon"></i>
+                <div>
+                  <h4 id="resume-filename" style="font-size: 0.9rem; font-weight: 600;">resume_2026.pdf</h4>
+                  <p id="resume-filesize" style="font-size: 0.75rem; color: var(--text-muted);">1.8 MB</p>
+                </div>
+              </div>
+              <button class="project-action-btn" id="btn-delete-resume" title="삭제"><i
+                  class="fa-solid fa-trash-can"></i></button>
+            </div>
+          </div>
+
+          <div style="border-top: 1px solid var(--border-color); padding-top: 20px;">
+            <label style="margin-bottom: 8px; display: block;">전문 기술 스택 등록</label>
+            <div style="display: flex; gap: 10px; margin-bottom: 12px;">
+              <input type="text" id="skill-input" placeholder="예: React, Spring Boot, Node.js" style="flex-grow: 1;">
+              <button id="btn-add-skill" class="btn-primary" style="padding: 10px 16px;"><i
+                  class="fa-solid fa-plus"></i></button>
+            </div>
+            <div class="project-tags" id="skills-badge-container">
+              <!-- Dynamically populated skills -->
+              <span class="tag-badge"
+                style="background: rgba(59, 130, 246, 0.1); border-color: rgba(59,130,246,0.3); color: var(--text-primary);">Java</span>
+              <span class="tag-badge"
+                style="background: rgba(59, 130, 246, 0.1); border-color: rgba(59,130,246,0.3); color: var(--text-primary);">JavaScript</span>
+              <span class="tag-badge"
+                style="background: rgba(59, 130, 246, 0.1); border-color: rgba(59,130,246,0.3); color: var(--text-primary);">SQL</span>
+              <span class="tag-badge"
+                style="background: rgba(59, 130, 246, 0.1); border-color: rgba(59,130,246,0.3); color: var(--text-primary);">AWS</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Portfolios & Project List -->
+        <div class="section-card glass" style="display: flex; flex-direction: column; gap: 24px;">
+          <div class="card-title">
+            <span>대표 프로젝트 포트폴리오</span>
+            <i class="fa-solid fa-folder-open"></i>
+          </div>
+
+          <!-- Add Project Form -->
+          <div
+            style="display: flex; flex-direction: column; gap: 12px; background: rgba(255,255,255,0.01); border: 1px solid var(--border-color); padding: 16px; border-radius: 12px;">
+            <span style="font-size: 0.85rem; font-weight: 600; color: var(--color-primary);">새 프로젝트 추가</span>
+            <input type="text" id="proj-name" placeholder="프로젝트 이름 (예: 부트캠프 팀 프로젝트)">
+            <input type="text" id="proj-desc" placeholder="한 줄 소개">
+            <input type="text" id="proj-tech" placeholder="사용 기술 (쉼표로 구분)">
+            <input type="text" id="proj-link" placeholder="GitHub 주소 (선택)">
+            <button id="btn-add-project" class="btn-primary" style="padding: 10px; font-size: 0.85rem; width: 100%;">
+              포트폴리오 프로젝트 등록
+            </button>
+          </div>
+
+          <!-- Registered Project Lists -->
+          <div class="uploaded-projects-container" id="projects-list">
+            <!-- Project items will load dynamically here -->
+            <div class="project-card glass">
+              <div class="project-details">
+                <span class="project-name">IoT 기반 스마트 홈 웹 서비스</span>
+                <p style="font-size: 0.8rem; color: var(--text-secondary); margin: 4px 0 8px 0;">부트캠프 최종 프로젝트, 아두이노 센서
+                  데이터 모니터링 대시보드 구현</p>
+                <div class="project-tags">
+                  <span class="tag-badge">Node.js</span>
+                  <span class="tag-badge">MySQL</span>
+                  <span class="tag-badge">AWS EC2</span>
+                </div>
+              </div>
+              <button class="project-action-btn" title="삭제"><i class="fa-solid fa-trash-can"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Company Matching View -->
+    <div id="matching" class="page-container">
+      <div class="matching-header">
+        <div style="display: flex; flex-direction: column; gap: 4px;">
+          <h2 style="font-family: var(--font-display); font-size: 1.25rem;">내 프로필 기반 맞춤 기업 매칭</h2>
+          <p style="font-size: 0.85rem; color: var(--text-muted);">보유 기술 스택, 자격증, 수료 과정을 바탕으로 최적의 기업을 매칭합니다.</p>
+        </div>
+        <div class="filter-pills">
+          <div class="filter-pill active" data-filter="all">전체</div>
+          <div class="filter-pill" data-filter="matching">매칭률 80% 이상</div>
+          <div class="filter-pill" data-filter="web">웹/앱 개발</div>
+          <div class="filter-pill" data-filter="cloud">클라우드/인프라</div>
+        </div>
+      </div>
+
+      <div class="company-cards-grid" id="company-grid">
+        <!-- Company Cards will load dynamically -->
+      </div>
+    </div>
+
+    <!-- 5. Community & Peer Hub View -->
+    <div id="community" class="page-container">
+      <div class="community-layout">
+        <!-- Main Feed Area -->
+        <div>
+          <!-- Create Post -->
+          <div class="feed-creator glass">
+            <textarea id="post-input" placeholder="오늘 배운 공부 내용이나 부트캠프 자격증 후기를 친구들과 나눠보세요!"></textarea>
+            <div class="creator-actions">
+              <div class="creator-tools">
+                <button class="creator-tool-btn"><i class="fa-regular fa-image"
+                    style="color: var(--color-success);"></i> 사진</button>
+                <button class="creator-tool-btn"><i class="fa-solid fa-code" style="color: var(--color-primary);"></i>
+                  코드</button>
+              </div>
+              <button id="btn-submit-post" class="btn-primary" style="padding: 10px 20px; font-size: 0.85rem;">게시물
+                등록</button>
+            </div>
+          </div>
+
+          <!-- Posts Feed -->
+          <div class="feed-container" id="community-feed">
+            <!-- Custom posts load dynamically -->
+          </div>
+        </div>
+
+        <!-- Sidebar Widgets (Study recruitment) -->
+        <div style="display: flex; flex-direction: column; gap: 24px;">
+          <!-- Active Study groups -->
+          <div class="section-card glass">
+            <div class="card-title">
+              <span>스터디 모집 현황</span>
+              <i class="fa-solid fa-people-group"></i>
+            </div>
+            <div class="study-widget-list" id="study-list">
+              <!-- Loaded dynamically -->
+            </div>
+          </div>
+
+          <!-- Career Center linkage info -->
+          <div class="section-card glass"
+            style="background: linear-gradient(135deg, rgba(59, 130, 246, 0.08), rgba(99, 102, 241, 0.08)); border-color: rgba(59, 130, 246, 0.25);">
+            <h4
+              style="font-family: var(--font-display); font-size: 0.95rem; font-weight: 700; color: var(--text-primary); margin-bottom: 8px;">
+              동양미래대 취업지원센터 연계 안내
+            </h4>
+            <p style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 12px;">
+              이력서 및 포트폴리오를 80% 이상 작성하시면 취업지원센터의 1:1 대면 맞춤형 컨설팅 연계와 교내 매칭 인턴십 프로그램 신청 기회가 우선 부여됩니다.
+            </p>
+            <a href="https://job.dongyang.ac.kr" target="_blank"
+              style="font-size: 0.8rem; color: var(--color-primary); text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">
+              취업지원센터 홈페이지 가기 <i class="fa-solid fa-up-right-from-square" style="font-size: 0.75rem;"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Company Detail Modal Overlay -->
+  <div class="modal-overlay" id="company-modal">
+    <div class="modal-content glass">
+      <button class="close-modal" id="btn-close-modal"><i class="fa-solid fa-xmark"></i></button>
+      <div style="display: flex; flex-direction: column; gap: 24px;">
+        <div style="display: flex; gap: 16px; align-items: center;">
+          <div class="company-logo" id="modal-logo" style="width: 60px; height: 60px; font-size: 1.5rem;">C</div>
+          <div>
+            <h2 id="modal-name" style="font-family: var(--font-display); font-size: 1.3rem;">카카오 엔터프라이즈</h2>
+            <p id="modal-job" style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 4px;">클라우드 인프라 개발자 채용
+            </p>
+          </div>
+          <div class="score-badge" id="modal-score" style="margin-left: auto;">92% 일치</div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 14px;">
+          <div>
+            <h4 style="font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase;">기업 정보 및 상세 설명</h4>
+            <p id="modal-desc"
+              style="font-size: 0.95rem; line-height: 1.6; color: var(--text-secondary); margin-top: 6px;">
+              클라우드 인프라 엔지니어를 모집합니다. 쿠버네티스 구축 경험이 풍부하고, 부트캠프를 통해 실무 역량을 다진 분들을 우대합니다.
+            </p>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 8px;">
+            <div>
+              <h4 style="font-size: 0.85rem; color: var(--text-muted);">급여 / 근무지</h4>
+              <p id="modal-salary" style="font-size: 0.9rem; font-weight: 600; margin-top: 4px;">연봉 3,800만원 이상 | 판교
+                테크노밸리</p>
+            </div>
+            <div>
+              <h4 style="font-size: 0.85rem; color: var(--text-muted);">요구 핵심 역량</h4>
+              <p id="modal-req" style="font-size: 0.9rem; font-weight: 600; margin-top: 4px;">Docker, AWS VPC, SQLD 자격증
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 12px; margin-top: 10px;">
+          <button id="modal-apply-btn" class="btn-primary" style="flex-grow: 1;">이력서 전송 및 지원하기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Auth Modal (Login & SignUp) -->
+  <div id="auth-modal" class="modal-overlay">
+    <div class="modal-content glass auth-modal-content" style="max-width: 420px; padding: 40px 30px; position:relative;">
+      <button class="close-modal" id="btn-close-auth-modal" style="position:absolute; top:20px; right:20px; background:none; border:none; color:var(--text-muted); cursor:pointer; font-size:1.2rem;"><i class="fa-solid fa-xmark"></i></button>
+      
+      <div class="auth-tabs" style="display:flex; border-bottom:1px solid var(--border-color); margin-bottom:24px;">
+        <button id="tab-login" class="auth-tab active" style="flex:1; padding:12px; background:none; border:none; color:var(--text-primary); font-weight:700; font-size:1rem; cursor:pointer; border-bottom:2px solid var(--color-primary);">로그인</button>
+        <button id="tab-signup" class="auth-tab" style="flex:1; padding:12px; background:none; border:none; color:var(--text-muted); font-weight:600; font-size:1rem; cursor:pointer; border-bottom:2px solid transparent;">회원가입</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form" style="display:flex; flex-direction:column; gap:16px;">
+        <div class="form-group" style="display:flex; flex-direction:column; gap:6px;">
+          <label style="font-size:0.85rem; color:var(--text-secondary); font-weight:600;">이메일 주소</label>
+          <input type="email" id="login-email" required placeholder="student@dongyang.ac.kr" style="background:rgba(255,255,255,0.02); border:1px solid var(--border-color); color:var(--text-primary); padding:12px; border-radius:8px; outline:none; font-size:0.9rem;">
+        </div>
+        <div class="form-group" style="display:flex; flex-direction:column; gap:6px;">
+          <label style="font-size:0.85rem; color:var(--text-secondary); font-weight:600;">비밀번호</label>
+          <input type="password" id="login-password" required placeholder="••••••••" style="background:rgba(255,255,255,0.02); border:1px solid var(--border-color); color:var(--text-primary); padding:12px; border-radius:8px; outline:none; font-size:0.9rem;">
+        </div>
+        <div id="login-error-msg" style="color:var(--color-danger); font-size:0.8rem; display:none; line-height:1.4;"></div>
+        <button type="submit" class="btn-primary" style="padding:14px; border-radius:8px; font-weight:700; font-size:0.95rem; cursor:pointer; margin-top:10px;">로그인하기</button>
+      </form>
+
+      <!-- Signup Form -->
+      <form id="signup-form" style="display:none; flex-direction:column; gap:14px;">
+        <div class="form-group" style="display:flex; flex-direction:column; gap:4px;">
+          <label style="font-size:0.8rem; color:var(--text-secondary); font-weight:600;">이름</label>
+          <input type="text" id="signup-name" required placeholder="홍길동" style="background:rgba(255,255,255,0.02); border:1px solid var(--border-color); color:var(--text-primary); padding:10px; border-radius:8px; outline:none; font-size:0.85rem;">
+        </div>
+        <div class="form-group" style="display:flex; flex-direction:column; gap:4px;">
+          <label style="font-size:0.8rem; color:var(--text-secondary); font-weight:600;">이메일 주소</label>
+          <input type="email" id="signup-email" required placeholder="student@dongyang.ac.kr" style="background:rgba(255,255,255,0.02); border:1px solid var(--border-color); color:var(--text-primary); padding:10px; border-radius:8px; outline:none; font-size:0.85rem;">
+        </div>
+        <div class="form-group" style="display:flex; flex-direction:column; gap:4px;">
+          <label style="font-size:0.8rem; color:var(--text-secondary); font-weight:600;">비밀번호</label>
+          <input type="password" id="signup-password" required placeholder="••••••••" style="background:rgba(255,255,255,0.02); border:1px solid var(--border-color); color:var(--text-primary); padding:10px; border-radius:8px; outline:none; font-size:0.85rem;">
+        </div>
+        <div class="form-group" style="display:flex; flex-direction:column; gap:4px;">
+          <label style="font-size:0.8rem; color:var(--text-secondary); font-weight:600;">소속 학과</label>
+          <select id="signup-major" style="background:#090d16; border:1px solid var(--border-color); color:var(--text-primary); padding:10px; border-radius:8px; outline:none; font-size:0.85rem;">
+            <option value="컴퓨터소프트웨어공학과">컴퓨터소프트웨어공학과</option>
+            <option value="인공지능소프트웨어학과">인공지능소프트웨어학과</option>
+            <option value="정보통신공학과">정보통신공학과</option>
+            <option value="전기공학과">전기공학과</option>
+            <option value="기계설계공학과">기계설계공학과</option>
+          </select>
+        </div>
+        <div class="form-group" style="display:flex; flex-direction:column; gap:4px;">
+          <label style="font-size:0.8rem; color:var(--text-secondary); font-weight:600;">학년</label>
+          <select id="signup-grade" style="background:#090d16; border:1px solid var(--border-color); color:var(--text-primary); padding:10px; border-radius:8px; outline:none; font-size:0.85rem;">
+            <option value="1학년">1학년</option>
+            <option value="2학년">2학년</option>
+            <option value="3학년" selected>3학년</option>
+            <option value="4학년 (심화)">4학년 (전공심화)</option>
+          </select>
+        </div>
+        <div class="form-group" style="display:flex; flex-direction:column; gap:4px;">
+          <label style="font-size:0.8rem; color:var(--text-secondary); font-weight:600;">희망 직무</label>
+          <select id="signup-job" style="background:#090d16; border:1px solid var(--border-color); color:var(--text-primary); padding:10px; border-radius:8px; outline:none; font-size:0.85rem;">
+            <option value="웹 풀스택 개발자">웹 풀스택 개발자</option>
+            <option value="백엔드 엔지니어">백엔드 엔지니어</option>
+            <option value="프론트엔드 개발자">프론트엔드 개발자</option>
+            <option value="클라우드 인프라 엔지니어">클라우드 인프라 엔지니어</option>
+            <option value="인공지능/데이터 엔지니어">AI/데이터 엔지니어</option>
+          </select>
+        </div>
+        <div id="signup-error-msg" style="color:var(--color-danger); font-size:0.8rem; display:none; line-height:1.4;"></div>
+        <button type="submit" class="btn-primary" style="padding:12px; border-radius:8px; font-weight:700; font-size:0.9rem; cursor:pointer; margin-top:6px;">회원가입 완료</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
